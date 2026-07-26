@@ -210,10 +210,14 @@
 
                         <div class="space-y-2">
                             <div class="grid grid-cols-2 gap-2 bg-purple-50/60 p-2.5 rounded-xl border border-purple-100 text-xs">
-                                <div>
-                                    <span class="text-purple-700 font-bold block text-[10px]">⏰ 주문접수 시간</span>
-                                    <span class="font-medium text-gray-800" x-text="formatCleanTime(item.orderTime)"></span>
-                                </div>
+<div>
+        <span class="text-purple-700 font-bold block text-[10px]">📅 주문 날짜</span>
+        <span class="font-medium text-gray-800" x-text="item.orderDate || item.timestamp.split('T')[0]"></span>
+    </div>
+    <div>
+        <span class="text-purple-700 font-bold block text-[10px]">⏰ 주문 접수 시간</span>
+        <span class="font-medium text-gray-800" x-text="formatTimeOnly(item.orderTime)"></span>
+    </div>
                                 <div>
                                     <span class="text-purple-700 font-bold block text-[10px]">🏷️ 주문번호</span>
                                     <span class="font-medium text-gray-800" x-text="item.orderNo || '정보 없음'"></span>
@@ -397,6 +401,19 @@
                     
                     return str.replace(/GMT.*$|\([가-힣\s]+\)/g, '').trim();
                 },
+
+formatTimeOnly(val) {
+            if (!val) return '정보 없음';
+            let str = String(val).trim();
+            
+            // "18:48:00" 형태에서 앞 두 파트(시, 분)만 잘라냄
+            let parts = str.split(':');
+            if (parts.length >= 2) {
+                return `${parts[0].padStart(2, '0')}:${parts[1].padStart(2, '0')}`;
+            }
+            
+            return str;
+        },
 
                 formatBankAccount(val) {
                     if (!val) return '정보 없음';
